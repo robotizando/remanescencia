@@ -67,3 +67,16 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# PlatformIO / ESP-IDF
+.pio/
+sdkconfig.*
+!sdkconfig.defaults
+managed_components/
+dependencies.lock
+
+# Imagem do LittleFS: gerada por tools/build_data.sh a partir de web/
+data/
+
+# LibreOffice
+.~lock.*#

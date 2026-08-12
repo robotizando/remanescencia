@@ -1,0 +1,257 @@
+/* Remanescencia - estetica de placa museologica, museu a noite. */
+
+@font-face {
+    font-family: 'Remingtoned';
+    src: url('/fonts/remingtoned.ttf') format('truetype');
+    font-display: swap;
+}
+
+:root {
+    --fundo:      #0d0c0a;
+    --placa:      #17150f;
+    --borda:      #2e2a20;
+    --texto:      #e6dfd0;
+    --apagado:    #8b8272;
+    --latao:      #c08a3e;
+    --aceso:      #e8a33d;
+
+    --maquina: 'Remingtoned', 'Courier New', monospace;
+    --leitura: Georgia, 'Times New Roman', serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 0 1.25rem 4rem;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: var(--leitura);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+}
+
+main {
+    max-width: 40rem;
+    margin: 0 auto;
+}
+
+/* ---------------------------------------------------------- Cabecalho */
+
+header {
+    padding: 3.5rem 0 2.5rem;
+    text-align: center;
+}
+
+.kicker {
+    font-family: var(--maquina);
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--latao);
+    margin: 0 0 1.5rem;
+}
+
+h1 {
+    font-family: var(--maquina);
+    font-size: clamp(2rem, 9vw, 2.9rem);
+    font-weight: normal;
+    line-height: 1.15;
+    margin: 0;
+}
+
+.sub {
+    color: var(--apagado);
+    font-style: italic;
+    margin: 1.25rem auto 0;
+    max-width: 26rem;
+}
+
+/* ------------------------------------------------------ Lista da home */
+
+.objetos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.objeto {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.15rem 1.25rem;
+    background: var(--placa);
+    border: 1px solid var(--borda);
+    color: var(--texto);
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.objeto:active { background: #1e1b13; }
+.objeto:hover  { border-color: var(--latao); }
+
+.objeto .num {
+    font-family: var(--maquina);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    color: var(--latao);
+    flex-shrink: 0;
+}
+
+.objeto .nome {
+    font-family: var(--maquina);
+    font-size: 1.1rem;
+}
+
+/* -------------------------------------------------- Pagina do objeto */
+
+.voltar {
+    display: inline-block;
+    margin: 2rem 0 0;
+    font-family: var(--maquina);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--apagado);
+    text-decoration: none;
+}
+
+.voltar:hover { color: var(--latao); }
+
+.obj-num {
+    font-family: var(--maquina);
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--latao);
+    margin: 2.5rem 0 0.75rem;
+}
+
+.pagina-objeto h1 {
+    margin: 0 0 2rem;
+    font-size: clamp(1.9rem, 8vw, 2.6rem);
+}
+
+/* ------------------------------------------------------------ Acionar */
+
+.acionar {
+    display: block;
+    width: 100%;
+    padding: 1.35rem;
+    background: transparent;
+    border: 1px solid var(--latao);
+    color: var(--latao);
+    font-family: var(--maquina);
+    font-size: 1.3rem;
+    letter-spacing: 0.3em;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: background 0.15s, color 0.15s, box-shadow 0.3s;
+}
+
+.acionar:active { background: rgba(192, 138, 62, 0.18); }
+
+/* Objeto ligado: o botao acende junto. */
+.acionar.ligado {
+    background: var(--aceso);
+    color: #17150f;
+    box-shadow: 0 0 2.5rem rgba(232, 163, 61, 0.28);
+}
+
+.acionar:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.estado {
+    font-family: var(--maquina);
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--apagado);
+    margin: 0.9rem 0 2.5rem;
+    min-height: 1.2em;
+}
+
+/* -------------------------------------------------------------- Foto */
+
+.foto {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--borda);
+    filter: grayscale(0.35) contrast(1.05);
+}
+
+/* ------------------------------------------------------------- Placa */
+
+.placa {
+    margin: 2.5rem 0;
+    padding: 1.75rem;
+    background: var(--placa);
+    border: 1px solid var(--borda);
+    border-left: 3px solid var(--latao);
+    font-family: var(--maquina);
+    font-size: 0.92rem;
+    line-height: 1.75;
+}
+
+.placa .periodo {
+    margin: 0 0 1.25rem;
+    letter-spacing: 0.08em;
+    color: var(--latao);
+}
+
+.placa dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 1rem;
+    margin: 0;
+}
+
+.placa dt {
+    color: var(--apagado);
+    white-space: nowrap;
+}
+
+.placa dd { margin: 0; }
+
+.placa blockquote {
+    margin: 1.75rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--borda);
+    font-family: var(--leitura);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--texto);
+}
+
+/* ---------------------------------------------------------- Historia */
+
+.historia h2 {
+    font-family: var(--maquina);
+    font-size: 0.8rem;
+    font-weight: normal;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--latao);
+    margin: 3rem 0 1rem;
+}
+
+.historia p { margin: 0 0 1.25rem; }
+
+/* ------------------------------------------------------------ Rodape */
+
+footer {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--borda);
+    text-align: center;
+    font-family: var(--maquina);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    line-height: 2;
+    color: var(--apagado);
+}

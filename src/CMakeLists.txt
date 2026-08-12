@@ -1,0 +1,24 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "objects/relay.c"
+        "objects/objects.c"
+        "fs/storage.c"
+        "net/wifi_ap.c"
+        "net/dns_hijack.c"
+        "net/http_server.c"
+        "audio/adpcm.c"
+        "audio/audio_player.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        nvs_flash
+        esp_wifi
+        esp_netif
+        esp_event
+        esp_http_server
+        esp_driver_gpio
+        esp_driver_i2s
+        vfs
+        lwip
+)

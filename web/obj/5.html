@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0c0a">
+<title>Caixa de som — Remanescência</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="pagina-objeto" data-object-id="5" data-kind="audio">
+<main>
+
+<a class="voltar" href="/">&larr; todos os objetos</a>
+
+<p class="obj-num">Objeto Nº05</p>
+<h1>Caixa de som</h1>
+
+<form id="acionar-form" method="post" action="/api/trigger?id=5&amp;redirect=/obj/5.html">
+    <button id="acionar" class="acionar" type="submit">ACIONAR</button>
+</form>
+<p id="estado" class="estado">&mdash;</p>
+
+<img class="foto" src="/img/5.webp" alt="Caixa de som" width="800" height="600">
+
+<section class="placa">
+    <p class="periodo">2011 a 2024 &mdash; <strong>STATUS: SILENCIADA</strong></p>
+    <dl>
+        <dt>Origem</dt><dd>Desconhecida</dd>
+        <dt>Categoria</dt><dd>Dispositivo eletroacústico</dd>
+        <dt>Material</dt><dd>Madeira, plástico, cobre e componentes eletrônicos</dd>
+    </dl>
+    <blockquote>&ldquo;O som acaba. A mensagem pode continuar.&rdquo;</blockquote>
+</section>
+
+<section class="historia">
+    <h2>História</h2>
+    <p>O alto-falante é uma das poucas peças desta sala que quase não mudou
+    em cem anos: uma bobina, um ímã e um cone de papel empurrando ar. O
+    princípio é o mesmo desde os anos 1920. Tudo que envelheceu nesta caixa
+    está em volta dele — o conector, o cabo, o amplificador, a fonte, o
+    padrão de ligação com o resto do mundo.</p>
+
+    <p>Foi assim que ela saiu de circulação. Não perdeu a voz: perdeu os
+    interlocutores. Sumiu a saída de áudio do celular, sumiu o cabo, sumiu
+    o aparelho de som que ficava na estante. A caixa continuou capaz de
+    reproduzir qualquer som que chegasse até ela, e simplesmente parou de
+    chegar som.</p>
+
+    <p>Agora quem fala por ela é um microcontrolador. A música sai da
+    memória do próprio ESP32-S3, atravessa um filtro, um amplificador de
+    poucos centavos, e volta a mover o mesmo cone de papel. O objeto mais
+    antigo desta instalação é também o único que continua fazendo
+    exatamente o que sempre fez.</p>
+</section>
+
+<footer>
+    Talvez a imortalidade seja apenas ser transformado por alguém.
+</footer>
+
+</main>
+<script src="/js/app.js"></script>
+</body>
+</html>

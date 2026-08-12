@@ -1,0 +1,54 @@
+# Remanescencia - defaults do ESP-IDF (ESP32-S3-DevKitC-1 N16R8)
+
+CONFIG_IDF_TARGET="esp32s3"
+
+# --- Flash 16MB + tabela de particoes customizada ---
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# --- PSRAM octal 8MB (variante R8) ---
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_USE_MALLOC=y
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+
+# --- CPU ---
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_FREERTOS_HZ=1000
+
+# --- Rede: sockets suficientes para varios celulares simultaneos ---
+CONFIG_LWIP_MAX_SOCKETS=16
+CONFIG_LWIP_MAX_ACTIVE_TCP=16
+CONFIG_LWIP_MAX_LISTENING_TCP=8
+CONFIG_LWIP_SO_REUSE=y
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
+CONFIG_HTTPD_MAX_URI_LEN=512
+
+# Servidor DHCP embarcado do esp_netif
+CONFIG_LWIP_DHCPS=y
+
+# So precisamos de SoftAP; sem IPv6 economiza RAM e evita ruido no captive portal
+CONFIG_LWIP_IPV6=n
+
+# --- LittleFS ---
+# A imagem e' gerada pelo mklittlefs da PlatformIO com "-p 256 -b 4096".
+# Alinhar read/write size com a pagina evita qualquer divergencia de
+# formato entre quem escreve a imagem e quem a monta.
+# (cache precisa ser multiplo de read/write e divisor do bloco de 4096)
+CONFIG_LITTLEFS_PAGE_SIZE=256
+CONFIG_LITTLEFS_READ_SIZE=256
+CONFIG_LITTLEFS_WRITE_SIZE=256
+CONFIG_LITTLEFS_CACHE_SIZE=512
+
+# --- Watchdog: a exposicao roda o dia inteiro sem ninguem olhando ---
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_INIT=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=10
+
+# --- Tamanho do binario ---
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
