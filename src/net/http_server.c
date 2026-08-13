@@ -118,7 +118,7 @@ static esp_err_t api_trigger_handler(httpd_req_t *req)
         return ESP_OK;
     }
 
-    char json[256];
+    char json[384];
     objects_status_json(json, sizeof(json));
     httpd_resp_set_type(req, "application/json");
     httpd_resp_set_hdr(req, "Cache-Control", "no-store");
@@ -128,7 +128,7 @@ static esp_err_t api_trigger_handler(httpd_req_t *req)
 
 static esp_err_t api_status_handler(httpd_req_t *req)
 {
-    char json[256];
+    char json[384];
     objects_status_json(json, sizeof(json));
 
     httpd_resp_set_type(req, "application/json");

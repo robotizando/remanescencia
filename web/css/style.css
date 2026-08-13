@@ -1,4 +1,4 @@
-/* Remanescencia - estetica de placa museologica, museu a noite. */
+/* Remanescencia - estetica de placa museologica, museu de dia. */
 
 @font-face {
     font-family: 'Remingtoned';
@@ -7,13 +7,14 @@
 }
 
 :root {
-    --fundo:      #0d0c0a;
-    --placa:      #17150f;
-    --borda:      #2e2a20;
-    --texto:      #e6dfd0;
-    --apagado:    #8b8272;
-    --latao:      #c08a3e;
+    --fundo:      #f6f3ec;
+    --placa:      #fffdf8;
+    --borda:      #ddd6c6;
+    --texto:      #1c1a15;
+    --apagado:    #6b6455;
+    --latao:      #8a5a12;
     --aceso:      #e8a33d;
+    --toque:      #f0e9da;
 
     --maquina: 'Remingtoned', 'Courier New', monospace;
     --leitura: Georgia, 'Times New Roman', serif;
@@ -46,8 +47,9 @@ header {
 
 .kicker {
     font-family: var(--maquina);
-    font-size: 0.8rem;
-    letter-spacing: 0.35em;
+    font-size: clamp(2rem, 9vw, 2.9rem);
+    line-height: 1.15;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--latao);
     margin: 0 0 1.5rem;
@@ -88,7 +90,7 @@ h1 {
     transition: border-color 0.15s, background 0.15s;
 }
 
-.objeto:active { background: #1e1b13; }
+.objeto:active { background: var(--toque); }
 .objeto:hover  { border-color: var(--latao); }
 
 .objeto .num {
@@ -106,17 +108,33 @@ h1 {
 
 /* -------------------------------------------------- Pagina do objeto */
 
+/* Barra de largura total: em celular, no meio da exposicao, o caminho de
+ * volta precisa ser a primeira coisa que a pessoa enxerga na pagina. */
 .voltar {
-    display: inline-block;
-    margin: 2rem 0 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0 0;
+    padding: 1rem 1.25rem;
+    background: var(--placa);
+    border: 1px solid var(--borda);
+    border-left: 3px solid var(--latao);
+    color: var(--latao);
     font-family: var(--maquina);
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    color: var(--apagado);
+    font-size: 0.95rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
     text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
 }
 
-.voltar:hover { color: var(--latao); }
+.voltar .seta {
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.voltar:hover  { border-color: var(--latao); }
+.voltar:active { background: var(--toque); }
 
 .obj-num {
     font-family: var(--maquina);
@@ -150,13 +168,15 @@ h1 {
     transition: background 0.15s, color 0.15s, box-shadow 0.3s;
 }
 
-.acionar:active { background: rgba(192, 138, 62, 0.18); }
+.acionar:active { background: rgba(138, 90, 18, 0.12); }
 
-/* Objeto ligado: o botao acende junto. */
+/* Objeto ligado: o botao acende junto. Em fundo claro o brilho difuso some,
+ * entao o "aceso" vira preenchimento ambar com halo curto em volta. */
 .acionar.ligado {
     background: var(--aceso);
-    color: #17150f;
-    box-shadow: 0 0 2.5rem rgba(232, 163, 61, 0.28);
+    border-color: var(--aceso);
+    color: #2a2118;
+    box-shadow: 0 0 0 3px rgba(232, 163, 61, 0.30);
 }
 
 .acionar:disabled {
@@ -173,6 +193,20 @@ h1 {
     color: var(--apagado);
     margin: 0.9rem 0 2.5rem;
     min-height: 1.2em;
+}
+
+/* Resposta do objeto 07, que nao tem hardware para acionar. Ocupa o lugar
+ * onde as outras paginas mostram o .estado. Sem 'display' na regra: o
+ * atributo hidden precisa continuar valendo. */
+.mensagem {
+    margin: 0.9rem 0 2.5rem;
+    padding: 1.5rem 1.75rem;
+    background: var(--placa);
+    border: 1px solid var(--borda);
+    border-left: 3px solid var(--latao);
+    font-family: var(--leitura);
+    font-style: italic;
+    font-size: 1.05rem;
 }
 
 /* -------------------------------------------------------------- Foto */

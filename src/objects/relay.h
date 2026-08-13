@@ -9,7 +9,7 @@
 typedef enum {
     RELAY_FAN = 0,   /* OBJETO 01 - ventoinha            */
     RELAY_LAMP,      /* OBJETO 02 - lampada              */
-    RELAY_SMOKE,     /* OBJETO 03 - maquina de fumaca    */
+    RELAY_HDD,       /* OBJETO 03 - disco rigido         */
     RELAY_CD,        /* OBJETO 04 - leitor de CD         */
     RELAY_COUNT
 } relay_id_t;

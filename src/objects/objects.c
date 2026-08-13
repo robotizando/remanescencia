@@ -12,6 +12,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "freertos/task.h"
+#include "objects/heart.h"
 #include "objects/relay.h"
 
 static const char *TAG = "objects";
@@ -25,7 +26,7 @@ typedef struct {
     int64_t last_trigger_at;  /* rate-limit                                */
 } obj_state_t;
 
-/* Indexado por object_id_t (1..5); a posicao 0 fica sem uso de proposito,
+/* Indexado por object_id_t (1..6); a posicao 0 fica sem uso de proposito,
  * para o codigo falar a mesma numeracao das placas museologicas. */
 static obj_state_t s_obj[OBJ_COUNT + 1];
 
@@ -47,18 +48,22 @@ static int auto_off_ms(int id)
     switch (id) {
     case OBJ_FAN:   return AUTO_OFF_FAN_MS;
     case OBJ_LAMP:  return AUTO_OFF_LAMP_MS;
-    case OBJ_SMOKE: return AUTO_OFF_SMOKE_MS;
+    case OBJ_HDD:   return AUTO_OFF_HDD_MS;
     default:        return 0;
     }
 }
 
+/* Nem todo objeto tem rele (o 05 e' audio, o 06 e' LED). Para esses o
+ * retorno e' RELAY_COUNT, que o relay_set() descarta - assim um id novo
+ * nunca cai por engano em cima do rele de outro objeto. */
 static relay_id_t relay_of(int id)
 {
     switch (id) {
     case OBJ_FAN:   return RELAY_FAN;
     case OBJ_LAMP:  return RELAY_LAMP;
-    case OBJ_SMOKE: return RELAY_SMOKE;
-    default:        return RELAY_CD;
+    case OBJ_HDD:   return RELAY_HDD;
+    case OBJ_CD:    return RELAY_CD;
+    default:        return RELAY_COUNT;
     }
 }
 
@@ -113,7 +118,7 @@ static void handle_trigger(int id)
     switch (id) {
     case OBJ_FAN:
     case OBJ_LAMP:
-    case OBJ_SMOKE:
+    case OBJ_HDD:
         object_set(id, !o->on);
         break;
 
@@ -132,6 +137,16 @@ static void handle_trigger(int id)
 
     case OBJ_SPEAKER:
         audio_player_play();
+        break;
+
+    case OBJ_BOARD:
+        /* A rajada de batidas termina sozinha; toque no meio nao reinicia,
+         * senao o coracao gagueja em vez de bater. */
+        if (heart_is_beating()) {
+            ESP_LOGD(TAG, "coracao ja' batendo, toque ignorado");
+            break;
+        }
+        heart_beat();
         break;
 
     default:
@@ -190,6 +205,13 @@ static void objects_task(void *arg)
 esp_err_t objects_init(void)
 {
     relay_init();
+
+    /* Sem o LED da placa a instalacao inteira ainda funciona: so' o
+     * OBJETO 06 fica sem resposta visivel. Nao vale derrubar o boot. */
+    if (heart_init() != ESP_OK) {
+        ESP_LOGW(TAG, "OBJETO 06 (coracao) indisponivel; o resto segue");
+    }
+
     memset(s_obj, 0, sizeof(s_obj));
 
     s_cmd_queue = xQueueCreate(16, sizeof(int));
@@ -250,6 +272,8 @@ void objects_status_json(char *buf, size_t buf_len)
 
         if (id == OBJ_SPEAKER) {
             on = busy = audio_player_is_playing();
+        } else if (id == OBJ_BOARD) {
+            on = busy = heart_is_beating();
         } else if (id == OBJ_CD) {
             on   = false;                 /* momentaneo: nunca fica "ligado" */
             busy = t < s_obj[id].busy_until;

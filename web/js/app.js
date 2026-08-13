@@ -23,7 +23,8 @@
     var ROTULOS = {
         toggle: { on: 'Ligado', off: 'Desligado' },
         pulse:  { on: 'Gaveta em movimento', off: 'Parado' },
-        audio:  { on: 'Tocando', off: 'Em silencio' }
+        audio:  { on: 'Tocando', off: 'Em silencio' },
+        heartbeat: { on: 'Batendo', off: 'Em repouso' }
     };
 
     function desenhar(dados) {
@@ -72,4 +73,31 @@
 
     consultar();
     setInterval(consultar, 1000);
+}());
+
+/*
+ * Objeto 07: nao ha o que acionar - a fonte so' funciona. O botao apenas
+ * revela a resposta dela. Bloco separado porque o trecho acima sai cedo
+ * quando a pagina nao tem formulario de acionamento.
+ *
+ * A mensagem nasce visivel no HTML e e' escondida aqui, para que sem
+ * JavaScript o texto continue sendo lido - so' perde o gesto.
+ */
+(function () {
+    'use strict';
+
+    var botao = document.getElementById('revelar');
+    var mensagem = document.getElementById('mensagem');
+
+    if (!botao || !mensagem) {
+        return;
+    }
+
+    mensagem.hidden = true;
+
+    botao.addEventListener('click', function () {
+        mensagem.hidden = false;
+        botao.classList.add('ligado');
+        botao.disabled = true;
+    });
 }());

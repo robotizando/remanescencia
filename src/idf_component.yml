@@ -3,3 +3,6 @@ dependencies:
     version: ">=5.0"
   joltwallet/littlefs:
     version: "^1.16.0"
+  # OBJETO 06 - LED RGB embutido da DevKitC-1 (WS2812 via RMT)
+  espressif/led_strip:
+    version: "^3.0.0"

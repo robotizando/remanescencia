@@ -3,7 +3,7 @@
  * "Quando a tecnologia envelhece, o que sobra? Obsoleto para quem?"
  *
  * ESP32-S3 em AP standalone: entrega IP por DHCP, sequestra o DNS, abre o
- * portal sozinho no celular do visitante e aciona os 5 objetos aposentados.
+ * portal sozinho no celular do visitante e aciona os 6 objetos aposentados.
  */
 
 #include "app_config.h"

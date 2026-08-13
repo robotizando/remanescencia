@@ -22,9 +22,11 @@ fi
 nomes=(
     "OBJETO No 01|VENTOINHA DE FONTE DE PC"
     "OBJETO No 02|LAMPADA"
-    "OBJETO No 03|MAQUINA DE FUMACA"
+    "OBJETO No 03|DISCO RIGIDO"
     "OBJETO No 04|LEITOR DE CD"
     "OBJETO No 05|CAIXA DE SOM"
+    "OBJETO No 06|ESP32-S3"
+    "OBJETO No 07|FONTE DE ALIMENTACAO"
 )
 
 for i in "${!nomes[@]}"; do
@@ -33,10 +35,10 @@ for i in "${!nomes[@]}"; do
     nome="${nomes[$i]##*|}"
 
     ffmpeg -hide_banner -loglevel error -y \
-        -f lavfi -i "color=c=0x17150f:s=800x600" \
-        -vf "drawtext=fontfile='$FONTE':text='$titulo':fontcolor=0xc08a3e:fontsize=26:x=(w-tw)/2:y=250,\
-drawtext=fontfile='$FONTE':text='$nome':fontcolor=0x8b8272:fontsize=20:x=(w-tw)/2:y=300,\
-drawbox=x=40:y=40:w=720:h=520:color=0x2e2a20:t=1" \
+        -f lavfi -i "color=c=0xfffdf8:s=800x600" \
+        -vf "drawtext=fontfile='$FONTE':text='$titulo':fontcolor=0x8a5a12:fontsize=26:x=(w-tw)/2:y=250,\
+drawtext=fontfile='$FONTE':text='$nome':fontcolor=0x6b6455:fontsize=20:x=(w-tw)/2:y=300,\
+drawbox=x=40:y=40:w=720:h=520:color=0xddd6c6:t=1" \
         -frames:v 1 -c:v libwebp -q:v 80 \
         "$IMG/$n.webp"
 

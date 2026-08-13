@@ -3,6 +3,7 @@ idf_component_register(
         "main.c"
         "objects/relay.c"
         "objects/objects.c"
+        "objects/heart.c"
         "fs/storage.c"
         "net/wifi_ap.c"
         "net/dns_hijack.c"

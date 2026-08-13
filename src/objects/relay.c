@@ -8,7 +8,7 @@ static const char *TAG = "relay";
 static const gpio_num_t s_pins[RELAY_COUNT] = {
     [RELAY_FAN]   = PIN_RELAY_FAN,
     [RELAY_LAMP]  = PIN_RELAY_LAMP,
-    [RELAY_SMOKE] = PIN_RELAY_SMOKE,
+    [RELAY_HDD]   = PIN_RELAY_HDD,
     [RELAY_CD]    = PIN_RELAY_CD,
 };
 

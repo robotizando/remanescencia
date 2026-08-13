@@ -157,6 +157,7 @@ static void play_once(void)
     /* Se a musica foi gerada com outra taxa, acompanha o arquivo. */
     if (wav.sample_rate != AUDIO_SAMPLE_RATE_HZ) {
         ESP_LOGW(TAG, "arquivo em %u Hz, reconfigurando o I2S", (unsigned)wav.sample_rate);
+        /* Mesma macro de clock usada em audio_player_init(). */
         i2s_pdm_tx_clk_config_t clk_cfg = I2S_PDM_TX_CLK_DEFAULT_CONFIG(wav.sample_rate);
         i2s_channel_reconfig_pdm_tx_clock(s_tx_chan, &clk_cfg);
     }
@@ -245,12 +246,30 @@ esp_err_t audio_player_init(void)
 
     ESP_ERROR_CHECK(i2s_new_channel(&chan_cfg, &s_tx_chan, NULL));
 
+    /* Slot em _DAC_, clock NAO. As duas metades vem de macros diferentes de
+     * proposito:
+     *
+     * - slot: I2S_PDM_TX_SLOT_DEFAULT_CONFIG usa line_mode
+     *   I2S_PDM_TX_ONE_LINE_CODEC, que joga os slots esquerdo e direito
+     *   INTERCALADOS no mesmo fio, contando com um receptor PDM que use o
+     *   clock para separa'-los. Aqui o "receptor" e' um filtro RC, que so'
+     *   integra o que chega: com os dois slots misturados o som sai
+     *   distorcido. I2S_PDM_TX_ONE_LINE_DAC poe um slot so' na linha e
+     *   ainda liga o passa-alta (hp_en, corte em 35,5 Hz), que tira o nivel
+     *   DC antes do amplificador.
+     *
+     * - clock: a macro _CLK_DAC_ usa fs = taxa/100, ou seja fp/fs = 6, fora
+     *   do que o proprio driver espera ("mostly should be 1 or 2", ver
+     *   i2s_pdm_tx_calculate_clock em i2s_pdm.c). Na pratica a musica saiu
+     *   lenta. Com a macro normal, fs = 480 e fp/fs = 2, e a velocidade
+     *   fica certa. Pelo HAL, Fpdm = 64*Fpcm*fp/fs = 2,048 MHz - o filtro
+     *   RC de dois polos em ~16 kHz corta isso de sobra. */
     i2s_pdm_tx_config_t pdm_cfg = {
         .clk_cfg  = I2S_PDM_TX_CLK_DEFAULT_CONFIG(AUDIO_SAMPLE_RATE_HZ),
-        .slot_cfg = I2S_PDM_TX_SLOT_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO),
+        .slot_cfg = I2S_PDM_TX_SLOT_DAC_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO),
         .gpio_cfg = {
-            /* Em modo master o driver ignora o pino de clock quando ele e'
-             * I2S_GPIO_UNUSED, entao o audio sai por um pino so'. */
+            /* Em modo DAC de uma linha nao ha' clock nenhum para emitir:
+             * o audio sai por um pino so'. */
             .clk  = I2S_GPIO_UNUSED,
             .dout = PIN_AUDIO_PDM_DOUT,
 #if SOC_I2S_PDM_MAX_TX_LINES > 1
