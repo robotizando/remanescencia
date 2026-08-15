@@ -80,3 +80,8 @@ data/
 
 # LibreOffice
 .~lock.*#
+
+# Projetos do Audacity (grandes demais para o git)
+*.aup3
+*.aup3-wal
+*.aup3-shm

@@ -13,6 +13,12 @@
 
 static const char *TAG = "wifi_ap";
 
+/* Senha fora da faixa faz esp_wifi_set_config() devolver ESP_ERR_WIFI_PASSWORD,
+ * e o ESP_ERROR_CHECK la' embaixo abortaria o boot - com a obra montada na
+ * galeria. Melhor quebrar aqui, na compilacao. */
+_Static_assert(sizeof(AP_PASSWORD) - 1 >= 8 && sizeof(AP_PASSWORD) - 1 <= 63,
+               "AP_PASSWORD precisa ter de 8 a 63 caracteres (WPA2)");
+
 /* O servidor DHCP guarda o PONTEIRO da URI (dhcpserver.c faz
  * `dhcps->dhcps_captiveportal_uri = opt_info`), entao isto precisa ter
  * tempo de vida estatico - nao pode ser buffer de pilha. */
@@ -97,10 +103,18 @@ esp_err_t wifi_ap_start(void)
         .ap = {
             .ssid           = AP_SSID,
             .ssid_len       = strlen(AP_SSID),
+            .password       = AP_PASSWORD,
             .channel        = AP_CHANNEL,
             .max_connection = AP_MAX_CONNECTIONS,
-            /* Rede aberta: o publico precisa entrar sem digitar senha. */
-            .authmode       = WIFI_AUTH_OPEN,
+            /* Rede fechada. Ninguem digita a senha: o QR da plaquinha entrega
+             * SSID e senha para a camera do celular. */
+            .authmode        = WIFI_AUTH_WPA2_PSK,
+            /* Sem TKIP. Zerado, o IDF anuncia TKIP+CCMP e o iOS troca um aviso
+             * por outro, marcando a rede como "Seguranca fraca". */
+            .pairwise_cipher = WIFI_CIPHER_TYPE_CCMP,
+            /* PMF oferecido, nunca exigido: exigir deixa celular antigo de fora,
+             * e nao da' para escolher o aparelho de quem visita. */
+            .pmf_cfg         = { .capable = true, .required = false },
         },
     };
 
@@ -115,7 +129,7 @@ esp_err_t wifi_ap_start(void)
     /* So' agora o dhcps existe de fato e aceita as opcoes. */
     configure_dhcp_server(ap);
 
-    ESP_LOGI(TAG, "AP '%s' no ar (canal %d, ate %d celulares) em %s",
+    ESP_LOGI(TAG, "AP '%s' no ar, WPA2-CCMP (canal %d, ate %d celulares) em %s",
              AP_SSID, AP_CHANNEL, AP_MAX_CONNECTIONS, AP_IP_ADDR);
     return ESP_OK;
 }

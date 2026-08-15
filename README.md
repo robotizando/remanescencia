@@ -15,7 +15,7 @@ Firmware em **ESP-IDF puro** (sem Arduino), via PlatformIO.
 | Nº | Objeto | Acionamento |
 |---|---|---|
 | 01 | Ventoinha de fonte de PC | liga/desliga (desliga sozinha em 30 s) |
-| 02 | Lâmpada | pisca irregularmente, como contato falhando |
+| 02 | Lâmpada | pisca irregularmente por 5 s, como contato falhando |
 | 03 | Disco rígido | liga/desliga (para sozinho em 30 s) |
 | 04 | Leitor de CD | abre e fecha a gaveta |
 | 05 | Caixa de som | toca uma música da memória do ESP32 |
@@ -38,12 +38,25 @@ tools/make_audio.sh musica.mp3  # -> web/audio/musica.wav
 tools/build_data.sh             # web/ -> data/ (comprime html/css/js)
 pio run -t uploadfs
 
-# 3. acompanhar
+# 3. plaquinha do pedestal
+tools/make_wifi_qr.sh           # -> docs/wifi-qr.svg (imprimir)
+
+# 4. acompanhar
 pio device monitor
 ```
 
-Depois é só conectar no Wi-Fi **`Remanescencia`** (rede aberta) com o celular:
-o portal abre sozinho. Se não abrir, `http://192.168.4.1`.
+Depois é só conectar no Wi-Fi **`Remanescencia`**, senha **`12345678`**
+(WPA2): o portal abre sozinho. Se não abrir, `http://192.168.4.1`.
+
+Ninguém digita essa senha na exposição — quem visita aponta a câmera para o QR
+code da plaquinha e o celular entra sozinho. O QR sai de
+`tools/make_wifi_qr.sh`, que lê SSID e senha do próprio
+[src/app_config.h](src/app_config.h) para o papel nunca divergir do firmware
+gravado.
+
+> **Trocou a rede de aberta para WPA2?** Todo celular que já entrou nela sem
+> senha guardou o perfil antigo e vai falhar com erro de autenticação até
+> "esquecer a rede". Vale para os aparelhos de teste da bancada.
 
 O passo da música tem detalhe próprio logo abaixo, em [A música](#a-música).
 
@@ -141,6 +154,7 @@ web/                  fonte do site (é o que você edita)
 tools/                conversão do áudio, imagens provisórias e build do data/
 data/                 gerado por tools/build_data.sh — não versionado
 docs/PINOUT.md        pinagem, ligações e avisos de segurança
+docs/wifi-qr.svg      QR de acesso à rede — gerado por tools/make_wifi_qr.sh
 ```
 
 ## Decisões que valem saber
@@ -159,6 +173,17 @@ navegador limitado, então o botão ACIONAR é um `<form>` de verdade: o firmwar
 responde 303 e devolve o visitante para a página. Com JS, o mesmo botão vira
 `fetch` e passa a refletir o estado real do hardware por polling.
 
+**A rede é fechada, mas ninguém digita a senha.** Rede aberta faz o celular
+avisar "rede não segura" na cara de quem está diante da obra. Com WPA2 o aviso
+some, e o QR da plaquinha devolve o acesso sem digitação. Junto do `authmode`
+vai `pairwise_cipher = CCMP`: zerado, o IDF anuncia TKIP+CCMP e o iOS troca um
+aviso por outro, marcando a rede como "Segurança fraca". O PMF é oferecido mas
+não exigido — exigir deixaria celular antigo de fora, e não dá para escolher o
+aparelho de quem visita.
+
+**A notificação "sem internet" continua, e é assim mesmo.** Ela não vem da
+falta de senha: é o captive portal, e é justamente o que abre o site sozinho.
+
 **Detecção de portal responde 302, não 204.** Devolver 204 em `/generate_204`
 faria o Android achar que existe internet e nenhum portal apareceria. Já as
 sondas do iOS recebem o `index.html` direto, que é o que faz o site aparecer
@@ -172,5 +197,12 @@ hardware.
 ## Ajustes rápidos
 
 Quase tudo que se mexe na bancada está em [src/app_config.h](src/app_config.h):
-tempo de auto-desligamento por objeto, faixa do pisca da lâmpada, duração do
-pulso do CD, volume, SSID e a polaridade dos relês (`RELAY_ACTIVE_LEVEL`).
+tempo de auto-desligamento por objeto (na lâmpada, é a duração da rajada de
+pisca: `AUTO_OFF_LAMP_MS`), faixa do pisca da lâmpada, duração do
+pulso do CD, volume, SSID, senha do Wi-Fi e a polaridade dos relês
+(`RELAY_ACTIVE_LEVEL`).
+
+Mexeu em `AP_SSID` ou `AP_PASSWORD`? Rode `tools/make_wifi_qr.sh` de novo e
+reimprima a plaquinha. A senha tem que ter de 8 a 63 caracteres — fora disso a
+compilação para com a mensagem do `_Static_assert`, em vez de a placa abortar o
+boot já montada na galeria.

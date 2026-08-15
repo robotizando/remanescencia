@@ -2,8 +2,8 @@
 
 $fn=64;
 
-dBase = 15;
-dFuro = 8;
+dBase = 12;
+dFuro = 5;
 hBase = 1.0;
 
 dCorpo = dFuro + 3;

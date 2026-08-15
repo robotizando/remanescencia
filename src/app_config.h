@@ -41,9 +41,15 @@
 #define OBJECT_RATE_LIMIT_MS    500     /* ignora acionamentos repetidos      */
 
 /* Auto-desligamento: protege o hardware quando ninguem desliga.
- * 0 = fica ligado indefinidamente. */
+ * 0 = fica ligado indefinidamente.
+ *
+ * Na ventoinha e no HD isto e' corte de seguranca. Na lampada e' a duracao
+ * do efeito: a rajada de pisca dura esse tempo e termina sozinha, como as
+ * batidas do coracao (OBJETO 06). Nao aumente achando que 5 s e' pouco
+ * para o rele - o rele nao precisa de protecao aqui, quem manda no numero
+ * e' o tempo que a falha deve durar diante de quem esta olhando. */
 #define AUTO_OFF_FAN_MS         (30 * 1000)        /* 30 segundos */
-#define AUTO_OFF_LAMP_MS        (10 * 60 * 1000)   /* 10 minutos  */
+#define AUTO_OFF_LAMP_MS        (5 * 1000)         /* 5 segundos  */
 #define AUTO_OFF_HDD_MS         (30 * 1000)        /* 30 segundos */
 
 /* Lampada: pisca em intervalos aleatorios, simulando falha eletrica. */
@@ -75,6 +81,10 @@
 /* Rede                                                                */
 /* ------------------------------------------------------------------ */
 #define AP_SSID                 "Remanescencia"
+/* WPA2 aceita de 8 a 63 caracteres. Sem senha o celular avisa "rede nao
+ * segura" bem na hora em que a pessoa esta' diante da obra; quem visita nao
+ * digita nada, entra pelo QR code da plaquinha (tools/make_wifi_qr.sh). */
+#define AP_PASSWORD             "12345678"
 #define AP_CHANNEL              1
 #define AP_MAX_CONNECTIONS      8
 #define AP_IP_ADDR              "192.168.4.1"

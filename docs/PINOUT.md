@@ -9,7 +9,7 @@ Todos os pinos ficam definidos em um lugar só: [src/app_config.h](../src/app_co
 | Função | GPIO | Objeto | Comportamento |
 |---|---|---|---|
 | Relê 1 | **4** | Nº01 Ventoinha (12 V) | liga/desliga, auto-off em 30 s |
-| Relê 2 | **5** | Nº02 Lâmpada (220 V) | pisca em intervalos aleatórios de 200 ms a 1 s |
+| Relê 2 | **5** | Nº02 Lâmpada (220 V) | pisca em intervalos aleatórios de 200 ms a 1 s, apaga sozinha em 5 s |
 | Relê 3 | **6** | Nº03 Disco rígido (motor 12 V) | liga/desliga, auto-off em 30 s |
 | Relê 4 | **7** | Nº04 Leitor de CD | pulso de 300 ms nos contatos do eject |
 | Áudio PDM | **15** | Nº05 Caixa de som | **único pino de áudio** |
